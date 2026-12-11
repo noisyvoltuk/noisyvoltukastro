@@ -51,8 +51,15 @@ const music = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
-    // "original" = my own CSound pieces, "listening" = things I'm listening to
-    kind: z.enum(['original', 'listening']),
+    // original  = music I have made (finished, or finished enough)
+    // wip       = music I am working on now
+    // idea      = a song or riff I want to recreate (listed on /music/ideas/, no page of its own)
+    // listening = things I'm listening to
+    kind: z.enum(['original', 'wip', 'idea', 'listening']),
+    // Ideas only: how far I've got with it
+    status: z.enum(['wanted', 'learning', 'recreated']).default('wanted'),
+    // Ideas only: the id of my own version in this collection, once there is one
+    recreation: z.string().optional(),
     artist: z.string().optional(),
     audio: z.string().optional(),
     source: z.url().optional(),

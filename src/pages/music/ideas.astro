@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import IdeaItem from '../../components/IdeaItem.astro';
+import { getSorted } from '../../lib/content';
+const ideas = (await getSorted('music')).filter((m) => m.data.kind === 'idea');
+const groups = [
+  { status: 'learning', title: 'Learning' },
+  { status: 'wanted', title: 'Wanted' },
+  { status: 'recreated', title: 'Recreated' },
+] as const;
+---
+<Base title="Music ideas">
+  <SectionHeader
+    title="Music ideas"
+    intro="Songs and riffs I want to recreate: what I'm learning now, what's on the list, and what I've done."
+  />
+  <p class="small prose"><a href="/music/">← Music</a></p>
+  <div class="prose">
+    {ideas.length === 0 && <p class="muted">No ideas listed yet.</p>}
+    {groups.map(({ status, title }) => {
+      const list = ideas.filter((i) => i.data.status === status);
+      return list.length > 0 && (
+        <section>
+          <h2>{title}</h2>
+          {list.map((i) => <IdeaItem idea={i} />)}
+        </section>
+      );
+    })}
+  </div>
+</Base>

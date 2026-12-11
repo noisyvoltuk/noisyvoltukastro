@@ -30,10 +30,15 @@ gets a page at `/tags/<tag>/`, and project pages list notes and links that share
 | projects | `src/content/projects/<slug>.md` | `title`, `summary`, `date`, `hero` (image path), `heroAlt`, `gallery` (list of `src`/`alt`), `audio` (`src`, `title`), `repo`, `tags`, `status` (idea, active, paused, done, archived), `featured` |
 | notes | `src/content/notes/<date>-<slug>.md` | `title`, `date`, `tags`, then the Markdown body |
 | links | `src/content/links/<date>-<slug>.md` | `url`, `title`, `comment`, `date`, `tags`. YouTube URLs embed automatically |
-| music | `src/content/music/<date>-<slug>.md` | `title`, `date`, `kind` (`original` or `listening`), `artist`, `audio`, `source` (.csd URL), `url`, `tags` |
+| music | `src/content/music/<date>-<slug>.md` | `title`, `date`, `kind` (`original`, `wip`, `idea` or `listening`), `artist`, `audio`, `source` (.csd URL), `url`, `tags`. Ideas also take `status` (`wanted`, `learning`, `recreated`) and `recreation` (id of your own version) |
 
 Project images go in `src/assets/projects/` (Astro resizes them). Audio files go in `public/audio/`
 and are referenced as `/audio/<file>`. Featured projects (`featured: true`) appear on the home page.
+
+/music/ is a landing page: **Made** (`original`), **In progress** (`wip`), **Ideas** and **Listening**.
+Ideas are songs and riffs to recreate. They have no page of their own; they are listed with their notes
+on /music/ideas/, grouped by status. When you have recreated one, set `status: recreated` and
+`recreation:` to the id (file name without `.md`) of your own music entry.
 
 The /now page is `src/pages/now.md`.
 

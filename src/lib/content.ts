@@ -26,6 +26,7 @@ export async function getAll(): Promise<AnyEntry[]> {
 /** Internal URL for an entry. Links point at their anchor on /links/. */
 export function entryUrl(entry: AnyEntry): string {
   if (entry.collection === 'links') return `/links/#${entry.id}`;
+  if (entry.collection === 'music' && entry.data.kind === 'idea') return `/music/ideas/#${entry.id}`;
   return `/${entry.collection}/${entry.id}/`;
 }
 
@@ -36,10 +37,26 @@ export function entrySummary(entry: AnyEntry): string {
     case 'links':
       return entry.data.comment;
     case 'music':
-      return entry.data.kind === 'listening' && entry.data.artist ? `Listening: ${entry.data.artist}` : 'Original CSound piece';
+      return musicSummary(entry as CollectionEntry<'music'>);
     default:
       const first = (entry.body ?? '').replace(/[#>*_`\[\]]/g, '').trim().split('\n\n')[0]?.replace(/\s+/g, ' ') ?? '';
       return first.length > 160 ? `${first.slice(0, 160).replace(/\s+\S*$/, '')}…` : first;
+  }
+}
+
+export const IDEA_STATUS_LABEL = { wanted: 'Wanted', learning: 'Learning', recreated: 'Recreated' } as const;
+
+function musicSummary(m: CollectionEntry<'music'>): string {
+  const { kind, artist, status } = m.data;
+  switch (kind) {
+    case 'listening':
+      return artist ? `Listening: ${artist}` : 'Listening';
+    case 'idea':
+      return `Idea to recreate${artist ? `: ${artist}` : ''} (${IDEA_STATUS_LABEL[status].toLowerCase()})`;
+    case 'wip':
+      return 'Work in progress';
+    default:
+      return 'Original piece';
   }
 }
 

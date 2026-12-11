@@ -5,14 +5,14 @@ import YouTube from '../../components/YouTube.astro';
 import { youtubeId } from '../../lib/content';
 
 export async function getStaticPaths() {
-  return (await getCollection('music')).map((m) => ({ params: { id: m.id }, props: { piece: m } }));
+  return (await getCollection('music', (m) => m.data.kind !== 'idea')).map((m) => ({ params: { id: m.id }, props: { piece: m } }));
 }
 const { piece } = Astro.props as { piece: CollectionEntry<'music'> };
 const { Content } = await render(piece);
 const { kind, artist, audio, source, url, title } = piece.data;
 const yt = url ? youtubeId(url) : null;
 ---
-<Entry entry={piece} eyebrow={kind === 'original' ? 'Original piece' : 'Listening'}>
+<Entry entry={piece} eyebrow={{ original: 'Original piece', wip: 'Work in progress', listening: 'Listening', idea: 'Idea' }[kind]}>
   <Fragment slot="meta">
     {artist && <p class="muted">by {artist}</p>}
   </Fragment>
