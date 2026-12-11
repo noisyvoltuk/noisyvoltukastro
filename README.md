@@ -40,6 +40,9 @@ Ideas are songs and riffs to recreate. They have no page of their own; they are 
 on /music/ideas/, grouped by status. When you have recreated one, set `status: recreated` and
 `recreation:` to the id (file name without `.md`) of your own music entry.
 
+For a quick note, add a line to `src/data/wanted.md` instead: `- Song name - what to try`. Those lines
+show as a table under Wanted on /music/ideas/. You can edit that file straight on GitHub.
+
 The /now page is `src/pages/now.md`.
 
 ## Quick capture

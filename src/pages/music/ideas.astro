@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import IdeaItem from '../../components/IdeaItem.astro';
 import { getSorted } from '../../lib/content';
+import { wanted } from '../../lib/wanted';
 const ideas = (await getSorted('music')).filter((m) => m.data.kind === 'idea');
 const groups = [
   { status: 'learning', title: 'Learning' },
@@ -17,15 +18,28 @@ const groups = [
   />
   <p class="small prose"><a href="/music/">← Music</a></p>
   <div class="prose">
-    {ideas.length === 0 && <p class="muted">No ideas listed yet.</p>}
+    {ideas.length === 0 && wanted.length === 0 && <p class="muted">No ideas listed yet.</p>}
     {groups.map(({ status, title }) => {
       const list = ideas.filter((i) => i.data.status === status);
-      return list.length > 0 && (
+      const quick = status === 'wanted' ? wanted : [];
+      return (list.length > 0 || quick.length > 0) && (
         <section>
           <h2>{title}</h2>
           {list.map((i) => <IdeaItem idea={i} />)}
+          {quick.length > 0 && (
+            <table class="wanted">
+              <thead><tr><th scope="col">Song</th><th scope="col">What to try</th></tr></thead>
+              <tbody>{quick.map((w) => <tr><td>{w.song}</td><td>{w.notes}</td></tr>)}</tbody>
+            </table>
+          )}
         </section>
       );
     })}
   </div>
 </Base>
+<style>
+  .wanted { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; }
+  .wanted th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .wanted th, .wanted td { padding: 0.45rem 0.75rem 0.45rem 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .wanted td:first-child { font-weight: 600; width: 40%; }
+</style>

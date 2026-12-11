@@ -4,6 +4,7 @@ import SectionHeader from '../../components/SectionHeader.astro';
 import Stream from '../../components/Stream.astro';
 import IdeaItem from '../../components/IdeaItem.astro';
 import { getSorted } from '../../lib/content';
+import { wanted } from '../../lib/wanted';
 const music = await getSorted('music');
 const made = music.filter((m) => m.data.kind === 'original');
 const wip = music.filter((m) => m.data.kind === 'wip');
@@ -34,7 +35,8 @@ const listening = music.filter((m) => m.data.kind === 'listening');
     <p class="muted">Songs and riffs I want to work out and recreate.</p>
     {ideas.length
       ? <div>{ideas.slice(0, 5).map((i) => <IdeaItem idea={i} full={false} />)}</div>
-      : <p class="muted">No ideas listed yet.</p>}
+      : !wanted.length && <p class="muted">No ideas listed yet.</p>}
+    {wanted.length > 0 && <p class="small muted">Plus {wanted.length} more on the quick wanted list.</p>}
     <p><a href="/music/ideas/">All ideas{ideas.length > 5 ? ` (${ideas.length})` : ''}, with notes →</a></p>
 
     <h2 id="listening">Listening</h2>
