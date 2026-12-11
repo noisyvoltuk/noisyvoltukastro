@@ -1,0 +1,35 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { IDEA_STATUS_LABEL, youtubeId } from '../lib/content';
+import Tags from './Tags.astro';
+import YouTube from './YouTube.astro';
+const { idea, full = true } = Astro.props as { idea: CollectionEntry<'music'>; full?: boolean };
+const { title, artist, url, status, recreation, tags } = idea.data;
+const yt = full && url ? youtubeId(url) : null;
+const { Content } = await render(idea);
+---
+<article class="idea" id={idea.id}>
+  <h3>
+    {title}{artist && <span class="artist"> · {artist}</span>}
+    <span class={`status status-${status}`}>{IDEA_STATUS_LABEL[status]}</span>
+  </h3>
+  {yt && <YouTube id={yt} title={title} />}
+  {full && <div class="body"><Content /></div>}
+  <p class="small links">
+    {url && !yt && <a href={url} rel="noopener">Reference ↗</a>}
+    {recreation && <a href={`/music/${recreation}/`}>My version</a>}
+  </p>
+  {full && <Tags tags={tags} />}
+</article>
+<style>
+  .idea { padding: 1rem 0; border-top: 1px solid var(--border); }
+  .idea:first-child { border-top: 0; }
+  h3 { margin: 0; font-size: 1.02rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; }
+  .artist { font-weight: 400; color: var(--muted); }
+  .body :global(p) { margin: 0.35rem 0; }
+  .links { display: flex; gap: 1rem; margin: 0.35rem 0 0; }
+  .links:empty { display: none; }
+  .idea :global(.yt) { max-width: 36rem; margin-top: 0.5rem; }
+  .status-learning { color: #b45309; }
+  .status-recreated { color: #15803d; }
+</style>
