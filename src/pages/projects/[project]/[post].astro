@@ -1,0 +1,43 @@
+---
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import Entry from '../../../layouts/Entry.astro';
+import { entryUrl, projectPosts } from '../../../lib/content';
+
+// Posts in src/content/projects/{project}/ are served at /projects/{project}/{post}/.
+export async function getStaticPaths() {
+  return (await getCollection('posts')).map((p) => {
+    const [project, ...rest] = p.id.split('/');
+    return { params: { project, post: rest.join('/') }, props: { post: p } };
+  });
+}
+const { post } = Astro.props as { post: CollectionEntry<'posts'> };
+const projectId = post.id.split('/')[0];
+const project = await getEntry('projects', projectId);
+const projectTitle = project?.data.title ?? projectId;
+const projectUrl = project ? `/projects/${projectId}/` : null;
+const series = await projectPosts(projectId);
+const i = series.findIndex((p) => p.id === post.id);
+const prev = series[i - 1];
+const next = series[i + 1];
+const { Content } = await render(post);
+---
+<Entry entry={post} eyebrow={projectTitle} description={post.data.description || undefined} exclude={series.map(entryUrl)}>
+  <Fragment slot="meta">
+    {post.data.description && <p class="lede">{post.data.description}</p>}
+    <p class="muted small">
+      Part {i + 1} of {series.length}
+      {projectUrl && <> · <a href={projectUrl}>About {projectTitle}</a></>}
+    </p>
+  </Fragment>
+  <Content />
+  <nav class="series" aria-label={`${projectTitle} posts`}>
+    {prev ? <a class="prev" href={entryUrl(prev)}><span class="eyebrow">← Previous</span>{prev.data.title}</a> : <span />}
+    {next ? <a class="next" href={entryUrl(next)}><span class="eyebrow">Next →</span>{next.data.title}</a> : <span />}
+  </nav>
+</Entry>
+<style>
+  .lede { font-size: 1.15rem; color: var(--muted); margin: 0 0 0.5rem; }
+  .series { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2.5rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .series a { display: flex; flex-direction: column; gap: 0.2rem; text-decoration: none; }
+  .series .next { text-align: right; }
+</style>

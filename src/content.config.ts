@@ -4,8 +4,9 @@ import { z } from 'astro/zod';
 
 const tags = z.array(z.string()).default([]).transform((t) => t.map((s) => s.trim().toLowerCase()).filter(Boolean));
 
+// A project is a top-level file in src/content/projects (pisces.md -> /projects/pisces/).
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
+  loader: glob({ pattern: '*.{md,mdx}', base: './src/content/projects' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -23,6 +24,19 @@ const projects = defineCollection({
       status: z.enum(['idea', 'active', 'paused', 'done', 'archived']).default('active'),
       featured: z.boolean().default(false),
     }),
+});
+
+// Posts about a project live in a folder named after it:
+// src/content/projects/pisces/pisces-1-overview.md -> /projects/pisces/pisces-1-overview/
+// They are listed in date order on the project's page, oldest first.
+const posts = defineCollection({
+  loader: glob({ pattern: '*/**/*.{md,mdx}', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().default(''),
+    date: z.coerce.date(),
+    tags,
+  }),
 });
 
 const notes = defineCollection({
@@ -68,4 +82,4 @@ const music = defineCollection({
   }),
 });
 
-export const collections = { projects, notes, links, music };
+export const collections = { projects, posts, notes, links, music };

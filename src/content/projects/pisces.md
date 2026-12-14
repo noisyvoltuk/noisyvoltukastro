@@ -16,7 +16,7 @@ audio:
   src: /audio/pisces-demo.mp3
   title: Demo arpeggio (placeholder)
 repo: https://github.com/noisyvoltuk/Pisces
-tags: [csound, raspberry-pi, synth, dotnet, hardware]
+tags: [pisces, csound, raspberry-pi, synth, dotnet, hardware]
 status: active
 featured: true
 ---

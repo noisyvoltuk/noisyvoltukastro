@@ -28,6 +28,7 @@ gets a page at `/tags/<tag>/`, and project pages list notes and links that share
 | Collection | Folder | Frontmatter |
 |---|---|---|
 | projects | `src/content/projects/<slug>.md` | `title`, `summary`, `date`, `hero` (image path), `heroAlt`, `gallery` (list of `src`/`alt`), `audio` (`src`, `title`), `repo`, `tags`, `status` (idea, active, paused, done, archived), `featured` |
+| project posts | `src/content/projects/<project>/<post>.md` | `title`, `description`, `date`, `tags`. Served at `/projects/<project>/<post>/`, listed in date order on the project's page with previous/next links |
 | notes | `src/content/notes/<date>-<slug>.md` | `title`, `date`, `tags`, then the Markdown body |
 | links | `src/content/links/<date>-<slug>.md` | `url`, `title`, `comment`, `date`, `tags`. YouTube URLs embed automatically |
 | music | `src/content/music/<date>-<slug>.md` | `title`, `date`, `kind` (`original`, `wip`, `idea` or `listening`), `artist`, `audio`, `source` (.csd URL), `url`, `tags`. Ideas also take `status` (`wanted`, `learning`, `recreated`) and `recreation` (id of your own version) |
