@@ -4,7 +4,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Tags from '../../components/Tags.astro';
 import Stream from '../../components/Stream.astro';
-import { fmtDate, isoDate, related } from '../../lib/content';
+import { entryUrl, fmtDate, isoDate, projectPosts, related } from '../../lib/content';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -17,6 +17,7 @@ const og = await getImage({ src: hero, width: 1200, format: 'jpeg' });
 const relatedNotes = await related(project, ['notes']);
 const relatedLinks = await related(project, ['links']);
 const relatedOther = await related(project, ['projects', 'music']);
+const posts = await projectPosts(project.id);
 ---
 <Base title={title} description={summary} image={og.src}>
   <article>
@@ -42,6 +43,21 @@ const relatedOther = await related(project, ['projects', 'music']);
     )}
 
     <div class="prose body"><Content /></div>
+
+    {posts.length > 0 && (
+      <section class="prose posts">
+        <h2>Posts</h2>
+        <ol>
+          {posts.map((p) => (
+            <li>
+              <a href={entryUrl(p)}>{p.data.title}</a>
+              <span class="muted small"> · <time datetime={isoDate(p.data.date)}>{fmtDate(p.data.date)}</time></span>
+              {p.data.description && <p>{p.data.description}</p>}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
 
     {gallery.length > 0 && (
       <section>
@@ -73,4 +89,6 @@ const relatedOther = await related(project, ['projects', 'music']);
   .audio { margin: 0 0 1.5rem; }
   .audio figcaption { margin-bottom: 0.4rem; }
   .body :global(img) { border-radius: var(--radius); }
+  .posts li { margin-bottom: 0.6rem; }
+  .posts li p { margin: 0.15rem 0 0; color: var(--muted); }
 </style>

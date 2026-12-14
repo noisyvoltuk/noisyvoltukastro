@@ -1,7 +1,8 @@
 ---
 title: "Pisces part 2: how the modules link together"
 description: "How sound and modulation flow through the CSound orchestra, and how to rewire it."
-pubDate: 2026-12-14T10:00:00Z
+date: 2026-12-14T10:00:00Z
+tags: [pisces, synth, csound]
 ---
 
 The whole synth is one CSound file, `csound/pisces.csd`. Change how things connect in that file, restart CSound, and you have a different instrument. The app does not need rebuilding.

@@ -1,7 +1,8 @@
 ---
 title: "Pisces part 3: making your own modules"
 description: "Adding a pulse oscillator and a second filter, step by step."
-pubDate: 2026-12-14T11:00:00Z
+date: 2026-12-14T11:00:00Z
+tags: [pisces, synth, csound]
 ---
 
 A Pisces module is two things: some CSound code that reads a few named settings, and an entry in `module_map.json` that puts those settings on the knobs. This post adds a pulse oscillator and a second filter.

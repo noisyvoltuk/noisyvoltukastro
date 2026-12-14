@@ -1,7 +1,8 @@
 ---
 title: "Pisces: a semi-modular synth you can build and change"
 description: "What Pisces is, the ideas behind it, the hardware and how to try it."
-pubDate: 2026-12-14T09:00:00Z
+date: 2026-12-14T09:00:00Z
+tags: [pisces, synth, csound, raspberry-pi, hardware]
 ---
 
 Pisces is an open source synthesizer built around a Raspberry Pi 4 and CSound. It has real knobs and small screens, and its sound is defined in a text file you can read and rewire.

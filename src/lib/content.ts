@@ -1,10 +1,11 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-export type Kind = 'projects' | 'notes' | 'links' | 'music';
+export type Kind = 'projects' | 'posts' | 'notes' | 'links' | 'music';
 export type AnyEntry = CollectionEntry<Kind>;
 
 export const KIND_LABEL: Record<Kind, string> = {
   projects: 'Project',
+  posts: 'Post',
   notes: 'Note',
   links: 'Link',
   music: 'Music',
@@ -19,7 +20,7 @@ export async function getSorted<K extends Kind>(kind: K): Promise<CollectionEntr
 }
 
 export async function getAll(): Promise<AnyEntry[]> {
-  const all = await Promise.all((['projects', 'notes', 'links', 'music'] as Kind[]).map(getSorted));
+  const all = await Promise.all((['projects', 'posts', 'notes', 'links', 'music'] as Kind[]).map(getSorted));
   return (all.flat() as AnyEntry[]).sort(byDateDesc);
 }
 
@@ -27,6 +28,7 @@ export async function getAll(): Promise<AnyEntry[]> {
 export function entryUrl(entry: AnyEntry): string {
   if (entry.collection === 'links') return `/links/#${entry.id}`;
   if (entry.collection === 'music' && entry.data.kind === 'idea') return `/music/ideas/#${entry.id}`;
+  if (entry.collection === 'posts') return `/projects/${entry.id}/`;
   return `/${entry.collection}/${entry.id}/`;
 }
 
@@ -34,14 +36,22 @@ export function entrySummary(entry: AnyEntry): string {
   switch (entry.collection) {
     case 'projects':
       return entry.data.summary;
+    case 'posts':
+      if (entry.data.description) return entry.data.description;
+      break;
     case 'links':
       return entry.data.comment;
     case 'music':
       return musicSummary(entry as CollectionEntry<'music'>);
-    default:
-      const first = (entry.body ?? '').replace(/[#>*_`\[\]]/g, '').trim().split('\n\n')[0]?.replace(/\s+/g, ' ') ?? '';
-      return first.length > 160 ? `${first.slice(0, 160).replace(/\s+\S*$/, '')}…` : first;
   }
+  const first = (entry.body ?? '').replace(/[#>*_`\[\]]/g, '').trim().split('\n\n')[0]?.replace(/\s+/g, ' ') ?? '';
+  return first.length > 160 ? `${first.slice(0, 160).replace(/\s+\S*$/, '')}…` : first;
+}
+
+/** The posts in a project's folder, oldest first (the order to read them in). */
+export async function projectPosts(projectId: string): Promise<CollectionEntry<'posts'>[]> {
+  const posts = await getCollection('posts', (p) => p.id.split('/')[0] === projectId);
+  return posts.sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf() || a.id.localeCompare(b.id));
 }
 
 export const IDEA_STATUS_LABEL = { wanted: 'Wanted', learning: 'Learning', recreated: 'Recreated' } as const;

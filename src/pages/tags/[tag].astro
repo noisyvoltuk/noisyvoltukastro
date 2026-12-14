@@ -8,7 +8,7 @@ export async function getStaticPaths() {
 }
 const { tag } = Astro.params;
 const { entries } = Astro.props as { entries: AnyEntry[] };
-const kinds = (['projects', 'notes', 'links', 'music'] as Kind[]).filter((k) => entries.some((e) => e.collection === k));
+const kinds = (['projects', 'posts', 'notes', 'links', 'music'] as Kind[]).filter((k) => entries.some((e) => e.collection === k));
 ---
 <Base title={`#${tag}`} description={`Everything tagged ${tag}.`}>
   <header class="prose">
