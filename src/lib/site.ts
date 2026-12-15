@@ -1,7 +1,7 @@
 export const SITE = {
   title: 'NoisyVolt',
   author: 'Andy Morris',
-  description: 'Music, audio, electronics and software by Andy Morris (noisyvoltuk).',
+  description: 'Music, audio and synths by Andy Morris (noisyvoltuk).',
   github: 'https://github.com/noisyvoltuk',
 };
 
