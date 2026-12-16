@@ -19,7 +19,7 @@ const kinds = (['projects', 'posts', 'notes', 'links', 'music'] as Kind[]).filte
   <div class="prose">
     {kinds.map((k) => (
       <section>
-        <h2>{KIND_LABEL[k]}{k === 'music' ? '' : 's'}</h2>
+        <h2>{KIND_LABEL[k]}s</h2>
         <Stream entries={entries.filter((e) => e.collection === k)} />
       </section>
     ))}

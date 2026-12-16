@@ -1,15 +1,14 @@
 export const SITE = {
   title: 'NoisyVolt',
   author: 'Andy Morris',
-  description: 'Music, audio and synths by Andy Morris (noisyvoltuk).',
+  description: 'Pisces: an open source synth built on a Raspberry Pi 4 and CSound, by Andy Morris (noisyvoltuk).',
   github: 'https://github.com/noisyvoltuk',
 };
 
 export const SECTIONS = [
-  { href: '/projects/', label: 'Projects' },
+  { href: '/projects/pisces/', label: 'Pisces' },
   { href: '/notes/', label: 'Notes' },
+  { href: '/music/', label: 'Sounds' },
   { href: '/links/', label: 'Links' },
-  { href: '/music/', label: 'Music' },
-  { href: '/tags/', label: 'Tags' },
   { href: '/now/', label: 'Now' },
 ];

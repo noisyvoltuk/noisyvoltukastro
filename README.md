@@ -1,6 +1,8 @@
 # noisyvoltuk.github.io
 
-Personal site for projects, build notes, saved links and music. Built with [Astro](https://astro.build),
+Andy's site about **Pisces**, an open source synth built on a Raspberry Pi 4 and CSound: build posts,
+notes, sounds and links. Everything on it should be about Pisces; how-tos and build instructions
+that Pisces uses belong here too. Built with [Astro](https://astro.build),
 deployed to GitHub Pages by GitHub Actions. No server.
 
 ## First-time setup
@@ -31,18 +33,17 @@ gets a page at `/tags/<tag>/`, and project pages list notes and links that share
 | project posts | `src/content/projects/<project>/<post>.md` | `title`, `description`, `date`, `tags`. Served at `/projects/<project>/<post>/`, listed in date order on the project's page with previous/next links |
 | notes | `src/content/notes/<date>-<slug>.md` | `title`, `date`, `tags`, then the Markdown body |
 | links | `src/content/links/<date>-<slug>.md` | `url`, `title`, `comment`, `date`, `tags`. YouTube URLs embed automatically |
-| music | `src/content/music/<date>-<slug>.md` | `title`, `date`, `kind` (`original`, `wip`, `idea` or `listening`), `artist`, `audio`, `source` (.csd URL), `url`, `tags`. Ideas also take `status` (`wanted`, `learning`, `recreated`) and `recreation` (id of your own version) |
+| music (shown as Sounds) | `src/content/music/<date>-<slug>.md` | `title`, `date`, `kind` (`original` or `wip`), `audio`, `source` (.csd URL), `url`, `tags` |
 
 Project images go in `src/assets/projects/` (Astro resizes them). Audio files go in `public/audio/`
-and are referenced as `/audio/<file>`. Featured projects (`featured: true`) appear on the home page.
+and are referenced as `/audio/<file>`.
 
-/music/ is a landing page: **Made** (`original`), **In progress** (`wip`), **Ideas** and **Listening**.
-Ideas are songs and riffs to recreate. They have no page of their own; they are listed with their notes
-on /music/ideas/, grouped by status. When you have recreated one, set `status: recreated` and
-`recreation:` to the id (file name without `.md`) of your own music entry.
+The home page is built from `src/content/projects/pisces.md` (summary, hero, demo audio) and lists the
+Pisces build posts in reading order, then the latest notes, sounds and links. `/projects/` redirects to
+`/projects/pisces/`. Tag new notes, sounds and links `pisces` so they also show on the Pisces page.
 
-For a quick note, add a line to `src/data/wanted.md` instead: `- Song name - what to try`. Those lines
-show as a table under Wanted on /music/ideas/. You can edit that file straight on GitHub.
+/music/ (labelled **Sounds**) lists sounds made with Pisces under **Made** (`original`) and
+**In progress** (`wip`).
 
 The /now page is `src/pages/now.md`.
 

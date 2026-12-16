@@ -7,6 +7,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://noisyvolt.com',
   trailingSlash: 'ignore',
+  // The site is all about Pisces now, so the projects list goes straight to it.
+  redirects: { '/projects/': '/projects/pisces/' },
   integrations: [sitemap()],
   markdown: {
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
