@@ -2,7 +2,8 @@
 
 Andy's site about **Pisces**, an open source synth built on a Raspberry Pi 4 and CSound: build posts,
 notes, sounds and links. Everything on it should be about Pisces; how-tos and build instructions
-that Pisces uses belong here too. Built with [Astro](https://astro.build),
+that Pisces uses belong here too. Pisces is the way in to learning synthesis, CSound and some
+electronics, so posts and notes that explain those are welcome. Built with [Astro](https://astro.build),
 deployed to GitHub Pages by GitHub Actions. No server.
 
 ## First-time setup
@@ -40,7 +41,9 @@ and are referenced as `/audio/<file>`.
 
 The home page is built from `src/content/projects/pisces.md` (summary, hero, demo audio) and lists the
 Pisces build posts in reading order, then the latest notes, sounds and links. `/projects/` redirects to
-`/projects/pisces/`. Tag new notes, sounds and links `pisces` so they also show on the Pisces page.
+`/projects/pisces/`. Tag new notes, sounds and links `pisces` so they also show on the Pisces page. The home page's
+**Learn by topic** cards come from `TOPICS` in `src/lib/site.ts`: tag `synth` for synthesis, `csound`
+for CSound and `hardware` for electronics.
 
 /music/ (labelled **Sounds**) lists sounds made with Pisces under **Made** (`original`) and
 **In progress** (`wip`).
