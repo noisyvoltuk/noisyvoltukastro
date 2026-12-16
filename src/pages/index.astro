@@ -3,18 +3,25 @@ import { getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Stream from '../components/Stream.astro';
-import { entryUrl, fmtDate, getAll, isoDate, projectPosts } from '../lib/content';
+import { entryUrl, fmtDate, getAll, getTagMap, isoDate, projectPosts } from '../lib/content';
+import { TOPICS } from '../lib/site';
 
 const pisces = (await getEntry('projects', 'pisces'))!;
 const { summary, hero, heroAlt, repo, audio } = pisces.data;
 const series = await projectPosts('pisces');
 // Notes, sounds and links; the build posts are listed above them already.
+const tagMap = await getTagMap();
 const recent = (await getAll()).filter((e) => e.collection !== 'posts' && e.collection !== 'projects').slice(0, 10);
 ---
 <Base>
   <section class="intro prose">
     <h1>Pisces</h1>
     <p class="lede">{summary}</p>
+    <p>
+      I'm building Pisces to learn how synthesis works, how to make sound with CSound, and enough
+      electronics to put real knobs and screens on it. This site is the notebook: what I've built,
+      what I've learned, and how you can do the same.
+    </p>
     <p class="small">
       <a href="/projects/pisces/">About Pisces</a>
       {repo && <> · <a href={repo}>Source on GitHub</a></>}
@@ -48,6 +55,21 @@ const recent = (await getAll()).filter((e) => e.collection !== 'posts' && e.coll
     </section>
   )}
 
+  <section>
+    <div class="head prose"><h2>Learn by topic</h2></div>
+    <div class="grid">
+      {TOPICS.map((t) => (
+        <a class="card topic" href={`/tags/${t.tag}/`}>
+          <div class="card-body">
+            <h3>{t.label}</h3>
+            <p>{t.blurb}</p>
+            <p class="small muted">{(tagMap.get(t.tag) ?? []).length} posts, notes and links →</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
   <section class="prose">
     <div class="head"><h2>Notes, sounds and links</h2><a href="/rss.xml">RSS</a></div>
     <Stream entries={recent} />
@@ -63,5 +85,7 @@ const recent = (await getAll()).filter((e) => e.collection !== 'posts' && e.coll
   .head h2 { margin: 0 0 1rem; }
   .head a { font-size: 0.9rem; }
   .series li { margin-bottom: 0.6rem; }
+  .topic { text-decoration: none; color: inherit; }
+  .topic:hover h3 { color: var(--accent); }
   .series li p { margin: 0.15rem 0 0; color: var(--muted); }
 </style>
