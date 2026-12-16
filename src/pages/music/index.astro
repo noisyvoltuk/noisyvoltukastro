@@ -2,47 +2,22 @@
 import Base from '../../layouts/Base.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import Stream from '../../components/Stream.astro';
-import IdeaItem from '../../components/IdeaItem.astro';
 import { getSorted } from '../../lib/content';
-import { wanted } from '../../lib/wanted';
 const music = await getSorted('music');
 const made = music.filter((m) => m.data.kind === 'original');
 const wip = music.filter((m) => m.data.kind === 'wip');
-// Ideas still open first (learning before wanted), recreated ones last
-const order = { learning: 0, wanted: 1, recreated: 2 } as const;
-const ideas = music
-  .filter((m) => m.data.kind === 'idea')
-  .sort((a, b) => order[a.data.status] - order[b.data.status]);
-const listening = music.filter((m) => m.data.kind === 'listening');
 ---
-<Base title="Music" rss={{ href: '/music/rss.xml', title: 'Music' }}>
+<Base title="Sounds" rss={{ href: '/music/rss.xml', title: 'Sounds' }}>
   <SectionHeader
-    title="Music"
-    intro="Music I've made, what I'm working on now, and songs and riffs I want to recreate."
+    title="Sounds"
+    intro="Sounds and pieces made with Pisces, and what's on the bench now."
     rss="/music/rss.xml"
   />
-  <nav class="jump small" aria-label="On this page">
-    <a href="#made">Made</a><a href="#in-progress">In progress</a><a href="#ideas">Ideas</a><a href="#listening">Listening</a>
-  </nav>
   <div class="prose">
     <h2 id="made">Made</h2>
     {made.length ? <Stream entries={made} /> : <p class="muted">Nothing yet.</p>}
 
     <h2 id="in-progress">In progress</h2>
     {wip.length ? <Stream entries={wip} /> : <p class="muted">Nothing on the bench right now.</p>}
-
-    <h2 id="ideas">Ideas</h2>
-    <p class="muted">Songs and riffs I want to work out and recreate.</p>
-    {ideas.length
-      ? <div>{ideas.slice(0, 5).map((i) => <IdeaItem idea={i} full={false} />)}</div>
-      : !wanted.length && <p class="muted">No ideas listed yet.</p>}
-    {wanted.length > 0 && <p class="small muted">Plus {wanted.length} more on the quick wanted list.</p>}
-    <p><a href="/music/ideas/">All ideas{ideas.length > 5 ? ` (${ideas.length})` : ''}, with notes →</a></p>
-
-    <h2 id="listening">Listening</h2>
-    {listening.length ? <Stream entries={listening} /> : <p class="muted">Nothing yet.</p>}
   </div>
 </Base>
-<style>
-  .jump { display: flex; flex-wrap: wrap; gap: 1rem; margin: -1rem 0 1.5rem; }
-</style>

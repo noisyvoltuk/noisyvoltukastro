@@ -8,7 +8,7 @@ export const KIND_LABEL: Record<Kind, string> = {
   posts: 'Post',
   notes: 'Note',
   links: 'Link',
-  music: 'Music',
+  music: 'Sound',
 };
 
 const byDateDesc = (a: { data: { date: Date } }, b: { data: { date: Date } }) =>
@@ -27,7 +27,6 @@ export async function getAll(): Promise<AnyEntry[]> {
 /** Internal URL for an entry. Links point at their anchor on /links/. */
 export function entryUrl(entry: AnyEntry): string {
   if (entry.collection === 'links') return `/links/#${entry.id}`;
-  if (entry.collection === 'music' && entry.data.kind === 'idea') return `/music/ideas/#${entry.id}`;
   if (entry.collection === 'posts') return `/projects/${entry.id}/`;
   return `/${entry.collection}/${entry.id}/`;
 }
@@ -54,20 +53,8 @@ export async function projectPosts(projectId: string): Promise<CollectionEntry<'
   return posts.sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf() || a.id.localeCompare(b.id));
 }
 
-export const IDEA_STATUS_LABEL = { wanted: 'Wanted', learning: 'Learning', recreated: 'Recreated' } as const;
-
 function musicSummary(m: CollectionEntry<'music'>): string {
-  const { kind, artist, status } = m.data;
-  switch (kind) {
-    case 'listening':
-      return artist ? `Listening: ${artist}` : 'Listening';
-    case 'idea':
-      return `Idea to recreate${artist ? `: ${artist}` : ''} (${IDEA_STATUS_LABEL[status].toLowerCase()})`;
-    case 'wip':
-      return 'Work in progress';
-    default:
-      return 'Original piece';
-  }
+  return m.data.kind === 'wip' ? 'Sound in progress' : 'Made with Pisces';
 }
 
 export const slugTag = (t: string) => t.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

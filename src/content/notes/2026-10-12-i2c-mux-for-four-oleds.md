@@ -1,7 +1,7 @@
 ---
 title: Four identical OLEDs on one I2C bus
 date: 2026-10-12
-tags: [raspberry-pi, hardware, synth]
+tags: [pisces, raspberry-pi, hardware, synth]
 ---
 
 SSD1306 boards usually only offer two addresses (`0x3C` and `0x3D`), so four of them can't share a
