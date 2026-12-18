@@ -76,4 +76,17 @@ const music = defineCollection({
   }),
 });
 
-export const collections = { projects, posts, notes, links, music };
+// Listening: a track or video I'm enjoying, with a few lines on why. Sits in the stream
+// between the Pisces posts. Paste a Spotify or YouTube link into `url` to get a player.
+const listening = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/listening' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    url: z.url(),
+    artist: z.string().optional(),
+    tags,
+  }),
+});
+
+export const collections = { projects, posts, notes, links, music, listening };

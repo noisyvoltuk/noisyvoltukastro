@@ -19,5 +19,7 @@ const wip = music.filter((m) => m.data.kind === 'wip');
 
     <h2 id="in-progress">In progress</h2>
     {wip.length ? <Stream entries={wip} /> : <p class="muted">Nothing on the bench right now.</p>}
+
+    <p class="small">Other people's music I've been enjoying is under <a href="/listening/">Listening</a>.</p>
   </div>
 </Base>

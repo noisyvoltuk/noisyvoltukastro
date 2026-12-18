@@ -1,0 +1,169 @@
+# Browser editor for the site, at /admin/. Sveltia CMS reads this file.
+#
+# Sign in: open /admin/, choose "Sign In Using Access Token" and paste a GitHub fine-grained
+# personal access token with Contents: read and write on noisyvoltuk/noisyvoltukastro.
+# The token stays in that browser; there's no OAuth server to run.
+#
+# Saving commits straight to main, and Cloudflare rebuilds the site in a minute or two.
+#
+# The collections below mirror src/content.config.ts. If you add a field there, add it here.
+
+backend:
+  name: github
+  repo: noisyvoltuk/noisyvoltukastro
+  branch: main
+  commit_messages:
+    create: 'Add {{collection}} "{{slug}}"'
+    update: 'Update {{collection}} "{{slug}}"'
+    delete: 'Delete {{collection}} "{{slug}}"'
+    uploadMedia: 'Upload "{{path}}"'
+    deleteMedia: 'Delete "{{path}}"'
+
+site_url: https://noisyvoltukastro.noisyvoltuk.workers.dev
+display_url: https://noisyvoltukastro.noisyvoltuk.workers.dev
+
+# Images uploaded in the editor go to public/images/uploads and are linked as /images/uploads/...
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+# Leave empty optional fields out of the front matter (an empty url: would fail the build).
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: posts
+    label: Pisces posts
+    label_singular: Pisces post
+    description: The Pisces build series, listed in date order on the Pisces page.
+    folder: src/content/projects/pisces
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string, required: false, hint: 'One line, shown in lists.' }
+      - label: Date and time
+        name: date
+        widget: datetime
+        input_timezone: utc
+        default: '{{now}}'
+        hint: Posts are listed in this order, oldest first.
+      # Tags and Body are defined here (&tags, &body) and reused below (*tags, *body).
+      - &tags
+        label: Tags
+        name: tags
+        widget: list
+        default: [pisces]
+        required: false
+        hint: Comma-separated. Tag anything about Pisces with pisces.
+      - &body
+        label: Body
+        name: body
+        widget: markdown
+        # Opens as plain Markdown so code blocks and tables are left exactly as written;
+        # switch to Rich text at the top of the field if you prefer.
+        modes: [raw, rich_text]
+        hint: A YouTube or Spotify link on a line of its own becomes a player.
+
+  - name: notes
+    label: Notes
+    label_singular: Note
+    description: Short how-tos and things learned along the way.
+    folder: src/content/notes
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - &date { label: Date, name: date, widget: datetime, type: date, format: YYYY-MM-DD, default: '{{now}}' }
+      - *tags
+      - *body
+
+  - name: listening
+    label: Listening
+    label_singular: Listening entry
+    description: A track or video you're enjoying, with a few lines on why. Paste a Spotify or YouTube link.
+    folder: src/content/listening
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string, hint: Track or video name. }
+      - { label: Artist, name: artist, widget: string, required: false }
+      - label: Link
+        name: url
+        widget: string
+        type: url
+        hint: Spotify (track, album or playlist) or YouTube link. It becomes a player.
+      - *date
+      - { label: Tags, name: tags, widget: list, default: [listening], required: false, hint: Comma-separated. }
+      - { label: Body, name: body, widget: markdown, modes: [raw, rich_text], required: false, hint: 'A few lines: what it is and why you like it.' }
+
+  - name: music
+    label: Sounds
+    label_singular: Sound
+    description: Sounds and pieces made with Pisces.
+    folder: src/content/music
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - *date
+      - label: Kind
+        name: kind
+        widget: select
+        default: original
+        options:
+          - { label: Made (finished enough), value: original }
+          - { label: In progress, value: wip }
+      - label: Audio file
+        name: audio
+        widget: file
+        required: false
+        media_folder: /public/audio
+        public_folder: /audio
+        hint: An mp3 to play on the page.
+      - { label: CSound source (.csd URL), name: source, widget: string, type: url, required: false }
+      - { label: Link, name: url, widget: string, type: url, required: false, hint: YouTube or Spotify links become a player. }
+      - *tags
+      - { label: Body, name: body, widget: markdown, modes: [raw, rich_text], required: false }
+
+  - name: links
+    label: Links
+    label_singular: Link
+    description: Datasheets, manuals and tools. YouTube and Spotify links show a player.
+    folder: src/content/links
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    sortable_fields: [date, title]
+    fields:
+      - { label: URL, name: url, widget: string, type: url }
+      - { label: Title, name: title, widget: string }
+      - { label: Comment, name: comment, widget: string, required: false, hint: A line on why it's useful. }
+      - *date
+      - *tags
+      - { label: Issue number, name: issue, widget: number, value_type: int, required: false, hint: Set by quick capture; leave empty. }
+
+  - name: pages
+    label: Pages
+    files:
+      - name: now
+        label: Now
+        file: src/pages/now.md
+        fields:
+          - { label: Layout, name: layout, widget: hidden, default: ../layouts/Page.astro }
+          - { label: Title, name: title, widget: string }
+          - { label: Updated, name: updated, widget: datetime, type: date, format: YYYY-MM-DD, default: '{{now}}' }
+          - { label: Description, name: description, widget: string }
+          - *body

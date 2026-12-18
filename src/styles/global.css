@@ -104,6 +104,12 @@ audio { width: 100%; }
 .yt .play span::after { content: ''; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
 .yt .play:hover span { background: #e11d1d; }
 
+/* Players from pasted YouTube and Spotify links (src/lib/embeds.mjs). */
+.embed { margin: 1rem 0; }
+.embed iframe { display: block; width: 100%; border: 0; border-radius: var(--radius); }
+.embed-youtube { position: relative; aspect-ratio: 16/9; background: #000; border-radius: var(--radius); overflow: hidden; }
+.embed-youtube iframe { position: absolute; inset: 0; height: 100%; border-radius: 0; }
+
 .gallery { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
 .gallery figure { margin: 0; }
 .gallery img { border-radius: var(--radius); aspect-ratio: 4/3; object-fit: cover; width: 100%; }

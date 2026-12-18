@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-export type Kind = 'projects' | 'posts' | 'notes' | 'links' | 'music';
+export type Kind = 'projects' | 'posts' | 'notes' | 'links' | 'music' | 'listening';
 export type AnyEntry = CollectionEntry<Kind>;
 
 export const KIND_LABEL: Record<Kind, string> = {
@@ -9,6 +9,7 @@ export const KIND_LABEL: Record<Kind, string> = {
   notes: 'Note',
   links: 'Link',
   music: 'Sound',
+  listening: 'Listening',
 };
 
 const byDateDesc = (a: { data: { date: Date } }, b: { data: { date: Date } }) =>
@@ -20,7 +21,7 @@ export async function getSorted<K extends Kind>(kind: K): Promise<CollectionEntr
 }
 
 export async function getAll(): Promise<AnyEntry[]> {
-  const all = await Promise.all((['projects', 'posts', 'notes', 'links', 'music'] as Kind[]).map(getSorted));
+  const all = await Promise.all((['projects', 'posts', 'notes', 'links', 'music', 'listening'] as Kind[]).map(getSorted));
   return (all.flat() as AnyEntry[]).sort(byDateDesc);
 }
 
@@ -42,6 +43,9 @@ export function entrySummary(entry: AnyEntry): string {
       return entry.data.comment;
     case 'music':
       return musicSummary(entry as CollectionEntry<'music'>);
+    case 'listening':
+      if (!entry.body?.trim()) return entry.data.artist ?? '';
+      break;
   }
   const first = (entry.body ?? '').replace(/[#>*_`\[\]]/g, '').trim().split('\n\n')[0]?.replace(/\s+/g, ' ') ?? '';
   return first.length > 160 ? `${first.slice(0, 160).replace(/\s+\S*$/, '')}…` : first;
@@ -84,19 +88,7 @@ export async function related(entry: AnyEntry, kinds: Kind[]): Promise<AnyEntry[
     .map((x) => x.e);
 }
 
-export function youtubeId(url: string): string | null {
-  try {
-    const u = new URL(url);
-    const host = u.hostname.replace(/^www\.|^m\./, '');
-    if (host === 'youtu.be') return u.pathname.slice(1).split('/')[0] || null;
-    if (host === 'youtube.com' || host === 'music.youtube.com' || host === 'youtube-nocookie.com') {
-      if (u.searchParams.get('v')) return u.searchParams.get('v');
-      const m = u.pathname.match(/^\/(?:embed|shorts|live|v)\/([\w-]{6,})/);
-      if (m) return m[1];
-    }
-  } catch {}
-  return null;
-}
+export { youtubeId, embedFor } from './embeds.mjs';
 
 export const fmtDate = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
