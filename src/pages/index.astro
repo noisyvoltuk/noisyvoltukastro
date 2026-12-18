@@ -8,7 +8,7 @@ import { entryUrl, fmtDate, getAll, isoDate, projectPosts } from '../lib/content
 const pisces = (await getEntry('projects', 'pisces'))!;
 const { summary, hero, heroAlt, repo, audio } = pisces.data;
 const series = await projectPosts('pisces');
-// Notes, sounds and links; the build posts are listed above them already.
+// Notes, sounds, listening and links; the build posts are listed above them already.
 const recent = (await getAll()).filter((e) => e.collection !== 'posts' && e.collection !== 'projects').slice(0, 10);
 ---
 <Base>
@@ -49,7 +49,7 @@ const recent = (await getAll()).filter((e) => e.collection !== 'posts' && e.coll
   )}
 
   <section class="prose">
-    <div class="head"><h2>Notes, sounds and links</h2><a href="/rss.xml">RSS</a></div>
+    <div class="head"><h2>Notes, sounds and listening</h2><a href="/rss.xml">RSS</a></div>
     <Stream entries={recent} />
   </section>
 </Base>

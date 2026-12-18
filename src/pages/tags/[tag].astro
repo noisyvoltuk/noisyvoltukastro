@@ -8,7 +8,7 @@ export async function getStaticPaths() {
 }
 const { tag } = Astro.params;
 const { entries } = Astro.props as { entries: AnyEntry[] };
-const kinds = (['projects', 'posts', 'notes', 'links', 'music'] as Kind[]).filter((k) => entries.some((e) => e.collection === k));
+const kinds = (['projects', 'posts', 'notes', 'links', 'music', 'listening'] as Kind[]).filter((k) => entries.some((e) => e.collection === k));
 ---
 <Base title={`#${tag}`} description={`Everything tagged ${tag}.`}>
   <header class="prose">
@@ -19,7 +19,7 @@ const kinds = (['projects', 'posts', 'notes', 'links', 'music'] as Kind[]).filte
   <div class="prose">
     {kinds.map((k) => (
       <section>
-        <h2>{KIND_LABEL[k]}s</h2>
+        <h2>{k === 'listening' ? KIND_LABEL[k] : `${KIND_LABEL[k]}s`}</h2>
         <Stream entries={entries.filter((e) => e.collection === k)} />
       </section>
     ))}

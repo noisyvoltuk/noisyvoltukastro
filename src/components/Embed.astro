@@ -1,0 +1,15 @@
+---
+// A player for a YouTube or Spotify link. YouTube uses the click-to-play facade;
+// anything else that isn't recognised becomes a plain "Listen" link.
+import YouTube from './YouTube.astro';
+import { embedFor } from '../lib/content';
+const { url, title } = Astro.props as { url: string; title: string };
+const e = embedFor(url);
+---
+{e?.provider === 'youtube' && <YouTube id={e.id} title={title} />}
+{e?.provider === 'spotify' && (
+  <div class="embed embed-spotify">
+    <iframe src={e.src} title={`Spotify: ${title}`} height={e.height} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+  </div>
+)}
+{!e && <p><a href={url} rel="noopener">Listen ↗</a></p>}

@@ -6,7 +6,7 @@ import { entryUrl, fmtDate, isoDate, related, type AnyEntry } from '../lib/conte
 
 // exclude: URLs to leave out of Related (e.g. a project's other posts, which have their own links)
 const { entry, eyebrow, description, exclude = [] } = Astro.props as { entry: AnyEntry; eyebrow: string; description?: string; exclude?: string[] };
-const rel = (await related(entry, ['projects', 'posts', 'notes', 'music', 'links']))
+const rel = (await related(entry, ['projects', 'posts', 'notes', 'music', 'listening', 'links']))
   .filter((e) => !exclude.includes(entryUrl(e)))
   .slice(0, 6);
 ---

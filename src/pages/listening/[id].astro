@@ -1,0 +1,17 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Entry from '../../layouts/Entry.astro';
+import Embed from '../../components/Embed.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('listening')).map((l) => ({ params: { id: l.id }, props: { item: l } }));
+}
+const { item } = Astro.props as { item: CollectionEntry<'listening'> };
+const { Content } = await render(item);
+const { artist, url, title } = item.data;
+---
+<Entry entry={item} eyebrow="Listening">
+  <Fragment slot="meta">{artist && <p class="muted">by {artist}</p>}</Fragment>
+  <Embed url={url} title={title} />
+  <Content />
+</Entry>

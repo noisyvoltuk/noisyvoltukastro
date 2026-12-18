@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import Stream from '../../components/Stream.astro';
+import { getSorted } from '../../lib/content';
+const items = await getSorted('listening');
+---
+<Base title="Listening" rss={{ href: '/listening/rss.xml', title: 'Listening' }}>
+  <SectionHeader title="Listening" intro="Tracks and videos I've been listening to, and what I like about them." rss="/listening/rss.xml" />
+  <div class="prose">
+    {items.length ? <Stream entries={items} /> : <p class="muted">Nothing yet.</p>}
+  </div>
+</Base>

@@ -34,6 +34,7 @@ gets a page at `/tags/<tag>/`, and project pages list notes and links that share
 | notes | `src/content/notes/<date>-<slug>.md` | `title`, `date`, `tags`, then the Markdown body |
 | links | `src/content/links/<date>-<slug>.md` | `url`, `title`, `comment`, `date`, `tags`. YouTube URLs embed automatically |
 | music (shown as Sounds) | `src/content/music/<date>-<slug>.md` | `title`, `date`, `kind` (`original` or `wip`), `audio`, `source` (.csd URL), `url`, `tags` |
+| listening | `src/content/listening/<date>-<slug>.md` | `title`, `artist`, `url` (Spotify or YouTube link, shown as a player), `date`, `tags`, then a few lines on why. Listed at /listening/ (linked from Sounds) and in the home page stream |
 
 Project images go in `src/assets/projects/` (Astro resizes them). Audio files go in `public/audio/`
 and are referenced as `/audio/<file>`.
@@ -46,6 +47,25 @@ Pisces build posts in reading order, then the latest notes, sounds and links. `/
 **In progress** (`wip`).
 
 The /now page is `src/pages/now.md`.
+
+## Players from pasted links
+
+A YouTube or Spotify link (track, album, playlist, episode) on a line of its own in any post becomes a
+player. A link inside a sentence, or with its own text like `[this track](https://open.spotify.com/...)`,
+stays an ordinary link. The code is `src/lib/embeds.mjs`, wired into Astro's Markdown processor in
+`astro.config.mjs`.
+
+## Browser editor
+
+Open `/admin/` on the live site to write and edit posts in a browser
+([Sveltia CMS](https://sveltiacms.app/)). It covers Pisces posts, notes, listening, sounds, links and
+the Now page; the settings are in `public/admin/config.yml`, which mirrors `src/content.config.ts`.
+
+To sign in, choose **Sign In Using Access Token** and paste a GitHub
+[fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) limited
+to this repository, with **Contents: Read and write**. The browser remembers it. Saving commits to
+`main`, and Cloudflare rebuilds the site in a minute or two. Images you upload go to
+`public/images/uploads/`.
 
 ## Quick capture
 
